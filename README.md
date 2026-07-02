@@ -4,7 +4,7 @@ A pixel-perfect recreation of the FloraVision plant shop landing page, built wit
 
 ## Live Demo
 
-> Deploy URL goes here after Vercel deployment
+> https://floravision-1o22nwxb5-ak-die.vercel.app
 
 ---
 
@@ -28,7 +28,7 @@ A pixel-perfect recreation of the FloraVision plant shop landing page, built wit
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/floravision.git
+git clone https://github.com/AKdieoo/floravision.git
 cd floravision
 
 # Install dependencies
