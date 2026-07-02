@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Indie+Flower&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0f1f0f;
+  color: #e8f0e8;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0f1f0f; }
+::-webkit-scrollbar-thumb { background: #2a3f2a; border-radius: 3px; }
+
+@layer components {
+  .nav-link {
+    font-family: 'Indie Flower', cursive;
+    font-size: 24px;
+    font-weight: 400;
+    color: #FFFFFF;
+    transition: opacity 0.2s;
+  }
+  .nav-link:hover {
+    opacity: 0.75;
+  }
+
+  /* ====== OPTION A (ACTIVE): L-SHAPED CORNER BRACKETS (asymmetric) ====== */
+  .section-title {
+    @apply inline-flex items-center text-2xl md:text-3xl font-semibold text-white;
+    position: relative;
+    padding: 6px 4px;
+  }
+
+  /* Left mark: vertical line down the left side + horizontal stroke along the
+     BOTTOM only, curving at the bottom-left corner. No top stroke. */
+  .section-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    top: 2px;
+    width: 26px;
+    border-left: 2px solid #cbb88a;
+    border-bottom: 2px solid #cbb88a;
+    border-bottom-left-radius: 8px;
+  }
+
+  /* Right mark: vertical line down the right side + horizontal stroke along
+     the TOP only, curving at the top-right corner. No bottom stroke. */
+  .section-title::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 2px;
+    bottom: 2px;
+    width: 26px;
+    border-right: 2px solid #cbb88a;
+    border-top: 2px solid #cbb88a;
+    border-top-right-radius: 8px;
+  }
+
+  /* ====== OPTION B (INACTIVE): FULL CLOSED PILL BORDER — uncomment to use instead, and delete Option A above
+  .section-title {
+    @apply inline-flex items-center gap-2 text-2xl md:text-3xl font-semibold text-white;
+    padding: 14px 28px;
+    border-radius: 20px;
+    border: 5px solid transparent;
+    background-image: linear-gradient(#0f1f0f, #0f1f0f),
+      linear-gradient(135deg, #FBD300 0%, #FFFFFF 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+  ====================================================================== */
+
+  .card-base {
+    @apply rounded-2xl transition-all duration-300;
+    background: #1a2d1a;
+    border: 1px solid #2a3f2a;
+  }
+
+  .card-base:hover {
+    background: #1e341e;
+    border-color: #3a5a3a;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .btn-primary {
+    @apply px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+    background: #1a2d1a;
+    border: 1px solid #3a5a3a;
+    color: #e8f0e8;
+  }
+
+  .btn-primary:hover {
+    background: #2a3f2a;
+    border-color: #c8e63c;
+  }
+
+  .btn-accent {
+    @apply px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+    background: #c8e63c;
+    color: #0f1f0f;
+    font-weight: 600;
+  }
+
+  .btn-accent:hover {
+    background: #d4f040;
+    transform: scale(1.02);
+  }
+
+  .cart-btn {
+    @apply w-8 h-8 flex items-center justify-center rounded-lg transition-all duration-200;
+    background: #2a3f2a;
+    border: 1px solid #3a5a3a;
+  }
+
+  .cart-btn:hover {
+    background: #c8e63c;
+    color: #0f1f0f;
+  }
+}
